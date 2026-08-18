@@ -1,0 +1,23 @@
+{
+  "name": "lmax",
+  "version": "0.1.0",
+  "private": true,
+  "description": "LMAX Cinemas booking platform monorepo (backend, web, mobile)",
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "migrate": "turbo run migrate",
+    "seed:dev": "turbo run seed:dev",
+    "db:up": "turbo run db:up",
+    "db:down": "turbo run db:down"
+  },
+  "devDependencies": {
+    "turbo": "^2.6.4"
+  }
+}

@@ -1,0 +1,44 @@
+services:
+  db:
+    image: postgres:18
+    container_name: lmax-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: lmax
+    ports:
+      - "5432:5432"
+    volumes:
+      - lmax-db-data:/var/lib/postgresql
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d lmax"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+
+  # Web-based GUI for browsing tables, running queries and viewing data.
+  # Opt-in via the "tools" profile so it never starts as part of the normal
+  # dev flow (`pnpm db:up`) — only when explicitly requested (`pnpm db:gui`).
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: lmax-pgadmin
+    profiles: ["tools"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGADMIN_DEFAULT_EMAIL: dev@lmax.example.com
+      PGADMIN_DEFAULT_PASSWORD: dev-password
+      # Skips the master-password prompt pgAdmin otherwise shows on login.
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
+    ports:
+      - "5050:80"
+    volumes:
+      - lmax-pgadmin-data:/var/lib/pgadmin
+      - ./db/pgadmin-servers.json:/pgadmin4/servers.json:ro
+
+volumes:
+  lmax-db-data:
+  lmax-pgadmin-data:

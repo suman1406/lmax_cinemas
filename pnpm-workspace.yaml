@@ -1,0 +1,9 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# Packages allowed to run install scripts. pnpm blocks them by default;
+# both of these compile native binaries the test/build toolchain needs.
+onlyBuiltDependencies:
+  - "@swc/core"
+  - esbuild
