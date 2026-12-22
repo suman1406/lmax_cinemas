@@ -62,3 +62,14 @@ is recreated and migrated on every run.
 
 Product behaviour is defined by the PRD and backend specification documents,
 which are the source of truth over any code comment or note.
+
+## Implemented foundation and scope
+
+This repository currently focuses on the backend foundation: tenant resolution and request context, PostgreSQL row-level security (RLS), Kysely-based database access, separate customer and staff authentication, staff administration, TOTP, health checks, audit and error-handling infrastructure.
+
+- `apps/backend/src/core/`: tenancy, authorization, database/unit-of-work, tokens, audit and request context.
+- `apps/backend/src/domain/` and `apps/backend/src/http/`: customer and staff authentication/administration.
+- `apps/backend/test/`: HTTP, customer/staff auth and RLS verification.
+- `notes/`: decisions on tenancy, database roles and the workspace restructure.
+
+The backend establishes the technical foundation for the larger cinema product. The customer web app, mobile app, booking, payment and counter-ticket workflows are planned scope, not claims of completed features. Configure the local connection settings using `apps/backend/.env.example`; development connection strings are not production credentials. Use the isolated test database when running the backend test suite.
